@@ -24,120 +24,160 @@ function createGirlfriendTextures(scene: Phaser.Scene): void {
 function drawGirlfriend(g: Phaser.GameObjects.Graphics, state: string): void {
   const cx = 40;
 
-  // Shoes
-  g.fillStyle(0xff9baa);
-  g.fillRoundedRect(cx - 20, 108, 17, 10, 4);
-  g.fillRoundedRect(cx + 3, 108, 17, 10, 4);
+  // ── 신발 ─────────────────────────────────
+  g.fillStyle(0x333333); // 더 어두운 색으로
+  g.fillRoundedRect(cx - 19, 109, 16, 9, 3);
+  g.fillRoundedRect(cx + 3, 109, 16, 9, 3);
 
-  // Legs
-  g.fillStyle(0xffe0c8);
-  g.fillRect(cx - 18, 88, 13, 22);
-  g.fillRect(cx + 5, 88, 13, 22);
+  // ── 다리 ──────────────────────────────────
+  g.fillStyle(0xfff2ea); // 더 하얀 피부색
+  g.fillRect(cx - 17, 90, 12, 21);
+  g.fillRect(cx + 5, 90, 12, 21);
 
-  // Dress (flares out)
-  g.fillStyle(0xffb6c1);
-  g.fillTriangle(cx - 22, 94, cx + 22, 94, cx - 32, 56);
-  g.fillTriangle(cx - 22, 94, cx + 22, 94, cx + 32, 56);
-  g.fillRect(cx - 20, 52, 40, 44);
+  // ── 검은색 와이드 팬츠 ────────────────────────────
+  // 원본 이미지의 와이드 핏을 표현하기 위해 바지폭을 넓힙니다.
+  g.fillStyle(0x111111); // 완전 검은색에 가깝게
+  g.fillRect(cx - 24, 70, 48, 24); // 폭을 38에서 48로 늘림
+  g.fillRect(cx - 2, 74, 4, 20); // 바지 봉제선
 
-  // Arms
-  g.fillStyle(0xffe0c8);
+  // ── 카키색 민소매 탑 ───────────────────────
+  // 원본 이미지의 색상을 더 정확히 반영합니다.
+  g.fillStyle(0x8f9b88); // 카키색으로 수정
+  g.fillRect(cx - 16, 48, 32, 26);
+  // 넥라인 디테일
+  g.fillStyle(0x7a8674); // 더 어두운 카키색
+  g.fillRect(cx - 10, 48, 20, 6);
+
+  // ── 팔 (맨팔, 매우 하얀 피부) ───────────────────────────────
+  g.fillStyle(0xfff2ea);
   if (state === 'happy') {
-    g.fillRect(cx - 33, 36, 13, 22); // raised
-    g.fillRect(cx + 20, 36, 13, 22);
+    g.fillRect(cx - 30, 34, 11, 20);
+    g.fillRect(cx + 19, 34, 11, 20);
   } else if (state === 'sick') {
-    g.fillRect(cx - 33, 58, 13, 32); // drooping
-    g.fillRect(cx + 20, 58, 13, 32);
+    g.fillRect(cx - 30, 52, 11, 32);
+    g.fillRect(cx + 19, 52, 11, 32);
   } else {
-    g.fillRect(cx - 33, 52, 13, 30);
-    g.fillRect(cx + 20, 52, 13, 30);
+    g.fillRect(cx - 30, 48, 11, 28);
+    g.fillRect(cx + 19, 48, 11, 28);
   }
 
-  // Neck
-  g.fillStyle(0xffe0c8);
-  g.fillRect(cx - 8, 42, 16, 14);
+  // ── 목 ─────────────────────────────────────────────────
+  g.fillStyle(0xfff2ea);
+  g.fillRect(cx - 7, 38, 14, 14);
 
-  // Head (pale skin)
-  g.fillStyle(0xffe8d6);
-  g.fillCircle(cx, 26, 26);
+  // ── 머리 (갸름한 타원형 얼굴) ─────────────────────
+  g.fillStyle(0xfff2ea);
+  g.fillEllipse(cx, 24, 44, 50);
 
-  // Hair — 올백 (all back): forehead clear, hair swept back/up
-  g.fillStyle(0x1a1a1a);
-  g.fillEllipse(cx, 7, 52, 22);       // crown
-  g.fillRect(cx - 27, 8, 11, 20);     // left side
-  g.fillRect(cx + 16, 8, 11, 20);     // right side
-  g.fillCircle(cx, 4, 10);            // bun/top
+  // ── 머리카락: 자연스러운 포니테일 (검은 루즈 포니테일) ────────
+  g.fillStyle(0x111111); // 완전 검은색에 가깝게
 
-  // Eyes — 고양이상 (cat-like, almond-shaped)
+  // 정수리 머리, 살짝 오른쪽으로 쓸어 넘긴 느낌
+  g.fillEllipse(cx + 2, 5, 46, 20);
+  g.fillRect(cx - 21, 6, 44, 18);
+
+  // 왼쪽 애교 머리 (원본 이미지의 흩날리는 느낌 표현)
+  g.fillRect(cx - 22, 8, 9, 26);   // 주 왼쪽 머리
+  g.fillRect(cx - 20, 30, 5, 10);  // 뺨 쪽 머리
+  g.fillRect(cx - 18, 38, 3, 6);   // 흩날리는 가닥
+
+  // 오른쪽 머리 (뒤로 쓸어 넘긴 느낌)
+  g.fillRect(cx + 13, 8, 9, 18);   // 오른쪽 머리 (더 짧고 뒤로 향하게)
+  g.fillRect(cx + 14, 24, 6, 6);   // 살짝 흩날리는 가닥
+
+  // 아래로 묶은 포니테일 (오른쪽 뒤에 보임)
+  g.fillEllipse(cx + 22, 22, 11, 18); // 포니테일 몸통
+  g.fillEllipse(cx + 22, 34, 8, 12);  // 꼬리 끝
+  // 머리 끈
+  g.fillStyle(0x444444);
+  g.fillRect(cx + 18, 19, 8, 5);
+
+  // ── 눈썹 (정돈되고 살짝 아치형) ──────────────────
+  g.fillStyle(0x111111);
+  // 왼쪽 눈썹
+  g.fillRect(cx - 16, 14, 13, 2);
+  g.fillRect(cx - 15, 13, 4, 1); // 아치
+  // 오른쪽 눈썹
+  g.fillRect(cx + 3, 14, 13, 2);
+  g.fillRect(cx + 9, 13, 4, 1);
+
+  // ── 눈 — 고양이상 (눈꼬리가 위로 올라간 모양) ───────
   if (state === 'sick') {
-    g.fillStyle(0x666666);
-    g.fillRect(cx - 16, 23, 11, 4);   // half-closed left
-    g.fillRect(cx + 5, 23, 11, 4);
-    // tear
+    g.fillStyle(0x555555);
+    g.fillRect(cx - 15, 22, 12, 3);
+    g.fillRect(cx + 3, 22, 12, 3);
     g.fillStyle(0x99ccff);
-    g.fillCircle(cx + 18, 31, 3);
+    g.fillCircle(cx + 18, 30, 3);
   } else {
-    g.fillStyle(0x1a1200);
-    g.fillEllipse(cx - 11, 26, 16, 9);   // left eye
-    g.fillEllipse(cx + 11, 26, 16, 9);   // right eye
-    // shine
+    // 눈 흰자
     g.fillStyle(0xffffff);
-    g.fillCircle(cx - 8, 23, 3);
-    g.fillCircle(cx + 14, 23, 3);
-    g.fillCircle(cx - 6, 28, 1.5);
-    g.fillCircle(cx + 16, 28, 1.5);
+    g.fillEllipse(cx - 10, 24, 17, 10);
+    g.fillEllipse(cx + 10, 24, 17, 10);
+
+    // 눈동자 (매우 어두운 색)
+    g.fillStyle(0x120c00);
+    g.fillEllipse(cx - 10, 24, 11, 9);
+    g.fillEllipse(cx + 10, 24, 11, 9);
+
+    // 고양이 눈매: 눈꼬리를 위로 길게 그립니다.
+    g.fillStyle(0x111111);
+    g.fillRect(cx - 20, 19, 6, 3); // 왼쪽 눈꼬리 (더 높고 길게)
+    g.fillRect(cx + 14, 19, 6, 3); // 오른쪽 눈꼬리
+    // 윗 눈꺼풀 라인
+    g.fillRect(cx - 19, 20, 18, 2);
+    g.fillRect(cx + 1, 20, 18, 2);
+
+    // 눈부심
+    g.fillStyle(0xffffff);
+    g.fillCircle(cx - 7, 22, 2.5);
+    g.fillCircle(cx + 13, 22, 2.5);
+    g.fillCircle(cx - 5, 26, 1);
+    g.fillCircle(cx + 15, 26, 1);
   }
 
-  // Blush
-  g.fillStyle(0xff9ba4, 0.65);
-  g.fillCircle(cx - 19, 33, 7);
-  g.fillCircle(cx + 19, 33, 7);
+  // ── 볼터치 (은은하게) ────────────────────────────────────────
+  g.fillStyle(0xffb3ba, 0.5);
+  g.fillCircle(cx - 18, 32, 7);
+  g.fillCircle(cx + 18, 32, 7);
 
-  // Nose
-  g.fillStyle(0xe8a090);
-  g.fillCircle(cx, 35, 2.5);
+  // ── 코 (작고 섬세하게) ────────────────────────────────
+  g.fillStyle(0xe0988a);
+  g.fillCircle(cx, 34, 2);
 
-  // Mouth
-  g.fillStyle(0xcc7766);
+  // ── 입 ─────────────────────────────────────────────────
+  g.fillStyle(0xd08070);
   if (state === 'happy') {
-    g.fillRect(cx - 7, 40, 14, 3);
-    g.fillRect(cx - 10, 38, 4, 4);
-    g.fillRect(cx + 6, 38, 4, 4);
+    g.fillRect(cx - 7, 39, 14, 3);
+    g.fillRect(cx - 9, 37, 4, 4);
+    g.fillRect(cx + 5, 37, 4, 4);
   } else if (state === 'sick') {
-    g.fillRect(cx - 5, 41, 10, 2);
+    g.fillRect(cx - 4, 40, 8, 2);
   } else {
+    // 차분하고 자연스러운 표정 (원본 이미지 참고)
     g.fillRect(cx - 5, 39, 10, 2);
-    g.fillRect(cx - 7, 37, 3, 3);
-    g.fillRect(cx + 4, 37, 3, 3);
   }
 
-  // Sick extras: red nose + dizziness dots
+  // ── 상태별 추가 효과 ─────────────────────────────────────────
   if (state === 'sick') {
     g.fillStyle(0xff4444);
-    g.fillCircle(cx, 35, 5);
+    g.fillCircle(cx, 34, 4);
     g.fillStyle(0xaaaaff);
-    g.fillCircle(cx + 28, 14, 4);
-    g.fillCircle(cx + 33, 6, 3);
+    g.fillCircle(cx + 28, 12, 4);
+    g.fillCircle(cx + 33, 5, 3);
   }
-
-  // Happy extras: hearts
   if (state === 'happy') {
     g.fillStyle(0xff6b9d);
-    // left heart
-    g.fillCircle(cx - 33, 22, 6);
-    g.fillCircle(cx - 24, 22, 6);
-    g.fillTriangle(cx - 38, 25, cx - 19, 25, cx - 28, 36);
-    // right heart
-    g.fillCircle(cx + 24, 22, 6);
-    g.fillCircle(cx + 33, 22, 6);
-    g.fillTriangle(cx + 19, 25, cx + 38, 25, cx + 28, 36);
+    g.fillCircle(cx - 33, 20, 6);
+    g.fillCircle(cx - 25, 20, 6);
+    g.fillTriangle(cx - 38, 23, cx - 20, 23, cx - 29, 34);
+    g.fillCircle(cx + 25, 20, 6);
+    g.fillCircle(cx + 33, 20, 6);
+    g.fillTriangle(cx + 20, 23, cx + 38, 23, cx + 29, 34);
   }
-
-  // Scared: sweat drop
   if (state === 'scared') {
     g.fillStyle(0x88ccff);
-    g.fillCircle(cx + 30, 18, 4);
-    g.fillTriangle(cx + 28, 20, cx + 32, 20, cx + 30, 30);
+    g.fillCircle(cx + 30, 16, 4);
+    g.fillTriangle(cx + 28, 18, cx + 32, 18, cx + 30, 28);
   }
 }
 
@@ -156,28 +196,29 @@ function createBoyfriendTextures(scene: Phaser.Scene): void {
 function drawBoyfriend(g: Phaser.GameObjects.Graphics, state: string): void {
   const cx = 40;
 
-  // Shoes
-  g.fillStyle(0x333333);
+  // 신발
+  g.fillStyle(0x333333); // 더 어두운 색으로
   g.fillRoundedRect(cx - 20, 110, 17, 8, 3);
   g.fillRoundedRect(cx + 3, 110, 17, 8, 3);
 
-  // Legs (jeans)
-  g.fillStyle(0x3a5a8a);
+  // 다리 (바지)
+  g.fillStyle(0x111111); // 완전 검은색에 가깝게
   g.fillRect(cx - 18, 86, 13, 26);
   g.fillRect(cx + 5, 86, 13, 26);
 
-  // Body (blue shirt)
-  g.fillStyle(0x4a90d9);
-  g.fillRect(cx - 20, 50, 40, 38);
+  // 몸통 (카키색 셔츠)
+  // 원본 이미지의 오버사이즈 핏을 표현하기 위해 셔츠폭을 넓힙니다.
+  g.fillStyle(0x8f9b88); // 카키색으로 수정
+  g.fillRect(cx - 24, 50, 48, 38); // 폭을 40에서 48로 늘림
 
-  // Shirt collar
+  // 셔츠 카라 디테일
   g.fillStyle(0xffffff);
   g.fillTriangle(cx - 7, 50, cx + 7, 50, cx, 62);
 
-  // Arms
-  g.fillStyle(0x4a90d9);
+  // 팔 (셔츠 소매)
+  g.fillStyle(0x8f9b88); // 카키색으로 수정
   if (state === 'swim') {
-    // Outstretched for swimming
+    // 수영하는 팔
     g.fillRect(cx - 38, 46, 18, 10);
     g.fillRect(cx + 20, 46, 18, 10);
     g.fillStyle(0xffe0c8);
@@ -203,54 +244,101 @@ function drawBoyfriend(g: Phaser.GameObjects.Graphics, state: string): void {
     g.fillRect(cx + 26, 72, 12, 14);
   }
 
-  // Neck
+  // 목
   g.fillStyle(0xffe0c8);
   g.fillRect(cx - 8, 40, 16, 14);
 
-  // Head (pale skin)
+  // ── 머리 (둥근 얼굴) ───────────────────────────────
+  g.fillStyle(0xffe8d6);
+  g.fillCircle(cx, 25, 26);
+
+  // ── 뽀글머리 (검은색, 매우 풍성하고 볼륨감 있음) ─
+  // 가장 특징적인 부분입니다! 여러 작은 원을 불규칙하게 배치하여 폭탄머리 효과를 냅니다.
+  g.fillStyle(0x111111); // 완전 검은색에 가깝게
+
+  // 풍성한 머리 모양 (더 많은 원으로 볼륨감 극대화)
+  // 아랫층 (가장 넓게)
+  g.fillCircle(cx - 28, 22, 10);
+  g.fillCircle(cx - 18, 18, 11);
+  g.fillCircle(cx - 8,  16, 11);
+  g.fillCircle(cx + 2,  16, 11);
+  g.fillCircle(cx + 12, 18, 11);
+  g.fillCircle(cx + 22, 22, 10);
+
+  // 중간층
+  g.fillCircle(cx - 24, 13, 10);
+  g.fillCircle(cx - 14,  8, 11);
+  g.fillCircle(cx - 4,       6, 11);
+  g.fillCircle(cx + 6,  8, 11);
+  g.fillCircle(cx + 16, 13, 10);
+
+  // 윗층 (머리 꼭대기)
+  g.fillCircle(cx - 16,  4, 9);
+  g.fillCircle(cx - 4,       2, 10);
+  g.fillCircle(cx + 8,  4, 9);
+
+  // 머리 꼭대기 채우기
+  g.fillRect(cx - 24, 2, 48, 12);
+
+  // 얼굴 원을 다시 그려서 머리카락이 자연스럽게 겹치도록 합니다.
   g.fillStyle(0xffe8d6);
   g.fillCircle(cx, 25, 25);
 
-  // Curly hair — 뽀글머리
-  g.fillStyle(0x6b3f2a);
-  const curls = [
-    [cx - 18, 14, 10], [cx - 9, 7, 10], [cx, 5, 10],
-    [cx + 9, 7, 10],   [cx + 18, 14, 10],
-    [cx - 22, 20, 9],  [cx - 11, 17, 9], [cx, 16, 8],
-    [cx + 11, 17, 9],  [cx + 22, 20, 9],
-  ];
-  curls.forEach(([x, y, r]) => g.fillCircle(x, y, r));
-  // Re-draw face over overlapping hair
-  g.fillStyle(0xffe8d6);
-  g.fillCircle(cx, 25, 24);
+  // ── 눈썹 (자연스럽게) ────────────────────────────────────
+  g.fillStyle(0x111111);
+  g.fillRect(cx - 14, 14, 12, 2);
+  g.fillRect(cx + 2,  14, 12, 2);
 
-  // Eyes
-  g.fillStyle(0x1a1200);
-  g.fillEllipse(cx - 10, 24, 13, 8);
-  g.fillEllipse(cx + 10, 24, 13, 8);
-  g.fillStyle(0xffffff);
-  g.fillCircle(cx - 7, 22, 2.5);
-  g.fillCircle(cx + 13, 22, 2.5);
+  // ── 눈 (둥글고 다정한 느낌) ────────────────────────────────
+  if (state === 'happy') {
+    // ^_^ 웃는 눈
+    g.fillStyle(0x111111);
+    g.fillRect(cx - 14, 21, 12, 3);
+    g.fillRect(cx + 2,  21, 12, 3);
+    g.fillRect(cx - 15, 23, 4, 2);
+    g.fillRect(cx + 11, 23, 4, 2);
+  } else {
+    // 둥근 눈 흰자
+    g.fillStyle(0xffffff);
+    g.fillEllipse(cx - 10, 23, 14, 9);
+    g.fillEllipse(cx + 10, 23, 14, 9);
+    // 검은 눈동자
+    g.fillStyle(0x120c00);
+    g.fillCircle(cx - 10, 23, 4);
+    g.fillCircle(cx + 10, 23, 4);
+    // 윗 속눈썹
+    g.fillStyle(0x111111);
+    g.fillRect(cx - 17, 19, 14, 2);
+    g.fillRect(cx + 3,  19, 14, 2);
+    // 눈부심
+    g.fillStyle(0xffffff);
+    g.fillCircle(cx - 8, 21, 2);
+    g.fillCircle(cx + 12, 21, 2);
+  }
 
-  // Blush
-  g.fillStyle(0xff9ba4, 0.6);
+  // ── 볼터치 ────────────────────────────────────────────────
+  g.fillStyle(0xff9ba4, 0.55);
   g.fillCircle(cx - 18, 30, 6);
   g.fillCircle(cx + 18, 30, 6);
 
-  // Nose
+  // ── 코 ─────────────────────────────────────────────────
   g.fillStyle(0xe8a090);
   g.fillCircle(cx, 32, 2);
 
-  // Mouth
+  // ── 입 ────────────────────────────────────────────────
   g.fillStyle(0xcc7766);
   if (state === 'happy') {
-    g.fillRect(cx - 7, 37, 14, 3);
-    g.fillRect(cx - 9, 35, 4, 4);
-    g.fillRect(cx + 5, 35, 4, 4);
+    // 활짝 웃는 입
+    g.fillRect(cx - 8, 37, 16, 3);
+    g.fillRect(cx - 10, 35, 4, 4);
+    g.fillRect(cx + 6, 35, 4, 4);
+    g.fillStyle(0xffffff); // 하얀 이빨 디테일
+    g.fillRect(cx - 6, 37, 12, 2);
   } else {
-    g.fillRect(cx - 5, 36, 10, 2);
-    g.fillRect(cx - 7, 34, 3, 3);
-    g.fillRect(cx + 4, 34, 3, 3);
+    // 자연스러운 입 모양
+    g.fillRect(cx - 6, 36, 12, 2);
+    g.fillRect(cx - 8, 34, 3, 3);
+    g.fillRect(cx + 5, 34, 3, 3);
   }
 }
 

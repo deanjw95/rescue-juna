@@ -150,10 +150,10 @@ export default class EndingScene extends Phaser.Scene {
 
   private buildPhotoSlideshow(W: number, H: number): void {
     // Panel (top-right corner)
-    const panelX = W * 0.73;
-    const panelY = H * 0.12;
-    const panelW = 200;
-    const panelH = 160;
+    const panelX = W * 0.76;
+    const panelY = H * 0.10;
+    const panelW = 150;
+    const panelH = 200;
 
     const panel = this.add.graphics().setDepth(7);
     panel.fillStyle(0x000000, 0.5);

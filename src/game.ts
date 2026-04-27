@@ -4,7 +4,6 @@ import Stage1Scene from './scenes/Stage1Scene';
 import Stage2Scene from './scenes/Stage2Scene';
 import Stage3Scene from './scenes/Stage3Scene';
 import EndingScene from './scenes/EndingScene';
-
 const config: Phaser.Types.Core.GameConfig = {
   type: Phaser.AUTO,
   width: 800,
